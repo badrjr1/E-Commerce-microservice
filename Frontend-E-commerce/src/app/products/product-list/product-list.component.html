@@ -1,0 +1,31 @@
+<h2>Liste des Produits</h2>
+
+<table class="table table-striped">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Nom</th>
+    <th>Prix</th>
+    <th>Stock</th>
+    <th>Actions</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <tr *ngFor="let p of products">
+    <td>{{ p.id }}</td>
+    <td>{{ p.name }}</td>
+    <td>{{ p.price }} MAD</td>
+    <td>{{ p.stock }}</td>
+    <td>
+      <button class="btn btn-primary btn-sm" [routerLink]="['/products', p.id]">Détails</button>
+      <button class="btn btn-warning btn-sm" [routerLink]="['/products/edit', p.id]">Modifier</button>
+      <button class="btn btn-danger btn-sm" (click)="delete(p.id!)">Supprimer</button>
+    </td>
+  </tr>
+  </tbody>
+</table>
+
+<button routerLink="/products/new" class="btn btn-success mt-3">
+  Ajouter un produit
+</button>

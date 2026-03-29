@@ -1,0 +1,18 @@
+<h2>Détails de la commande #{{ order?.id }}</h2>
+
+<div *ngIf="order">
+
+  <p><strong>Client :</strong> {{ order.client.nom }} {{ order.client.prenom }}</p>
+  <p><strong>Email :</strong> {{ order.client.email }}</p>
+  <p><strong>Status :</strong> {{ order.status }}</p>
+
+  <h4>Produits</h4>
+  <ul>
+    <li *ngFor="let p of order.items">
+      Produit ID : {{ p.productId }} – Quantité : {{ p.quantity }}
+    </li>
+  </ul>
+
+</div>
+
+<button routerLink="/orders" class="btn btn-secondary">Retour</button>

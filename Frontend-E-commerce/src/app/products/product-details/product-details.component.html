@@ -1,0 +1,10 @@
+<h2>Détails du produit</h2>
+
+<div *ngIf="product">
+  <p><strong>ID :</strong> {{ product.id }}</p>
+  <p><strong>Nom :</strong> {{ product.name }}</p>
+  <p><strong>Prix :</strong> {{ product.price }} MAD</p>
+  <p><strong>Stock :</strong> {{ product.stock }}</p>
+</div>
+
+<button routerLink="/products" class="btn btn-secondary">Retour</button>

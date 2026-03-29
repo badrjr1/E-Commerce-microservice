@@ -1,0 +1,34 @@
+<h2>Créer une commande</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+
+  <h4>Client</h4>
+  <div formGroupName="client">
+    <input formControlName="nom" placeholder="Nom" class="form-control mb-2">
+    <input formControlName="prenom" placeholder="Prenom" class="form-control mb-2">
+    <input formControlName="email" placeholder="Email" class="form-control mb-4">
+  </div>
+  <h4>Produits</h4>
+
+  <div formArrayName="items">
+
+    <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="mb-3">
+
+      <select formControlName="productId" class="form-select">
+        <option *ngFor="let p of products" [value]="p.id">
+          {{ p.name }} (prix: {{ p.price }})
+        </option>
+      </select>
+
+      <input type="number" min="1" formControlName="quantity" class="form-control mt-2" placeholder="Quantité">
+
+      <button type="button" class="btn btn-danger mt-2" (click)="removeItem(i)">Supprimer</button>
+    </div>
+
+  </div>
+
+  <button type="button" class="btn btn-secondary" (click)="addItem()">Ajouter produit</button>
+
+  <button type="submit" class="btn btn-success mt-3">Créer</button>
+
+</form>

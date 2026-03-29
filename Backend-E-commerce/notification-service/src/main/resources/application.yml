@@ -1,0 +1,24 @@
+server:
+  port: 9004   # chaque service un port différent
+
+spring:
+  cloud:
+    config:
+      enabled: false
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: badrjraou23@gmail.com
+    password: nbui otkj rgem uqij
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+  application:
+    name: notification-service   # changer pour chaque MS
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+

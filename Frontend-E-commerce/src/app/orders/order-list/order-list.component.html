@@ -1,0 +1,25 @@
+<h2>Liste des Commandes</h2>
+
+<table class="table table-bordered">
+  <tr>
+    <th>ID</th>
+    <th>Client</th>
+    <th>Status</th>
+    <th>Total</th>
+    <th>Actions</th>
+  </tr>
+
+  <tr *ngFor="let o of orders">
+    <td>{{ o.id }}</td>
+    <td>{{ o.client.nom }} {{ o.client.prenom }}</td>
+    <td>{{ o.status }}</td>
+    <td>{{ o.total }}</td>
+
+    <td>
+      <button class="btn btn-primary" [routerLink]="['/orders', o.id]">Détails</button>
+      <button class="btn btn-danger" (click)="delete(o.id!)">Supprimer</button>
+    </td>
+  </tr>
+</table>
+
+<button routerLink="/orders/new" class="btn btn-success">Créer une commande</button>
